@@ -132,7 +132,7 @@ def contractFormView(request, pk):
     with ApiClient(cfg) as api_client:
         emb_api = apis.EmbeddedApi(api_client)
         resp = emb_api.embedded_sign_url(agr.hs_first_signature_id)
-        sign_url = resp.embedded.sign_url   # URL امضا داخل iframe
+        sign_url = resp.embedded.sign_url
     cfg = Configuration(api_key=settings.DROPBOX_SIGN_API_KEY)
     with ApiClient(cfg) as api_client:
         acc_api = apis.AccountApi(api_client)
@@ -154,13 +154,11 @@ def contractCancelView(request, pk):
 
 @login_required
 def contractDownloadView(request, pk):
-    """"سعی می‌کند PDF نهایی را دانلود کند (اگر هر دو امضا تکمیل شده باشد)."""
     from django.http import HttpResponse
     agr = get_object_or_404(ContractModel, pk=pk, user_id=request.user)
     cfg = Configuration(api_key=API_KEY)
     with ApiClient(cfg) as api_client:
         sig_api = apis.SignatureRequestApi(api_client)
-        # اگر کامل شده باشد، فایل‌ها را می‌دهد:
         file_bytes = sig_api.signature_request_files(
             signature_request_id =agr.hs_request_id,
             file_type="pdf",
