@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="container">
+    <input type="checkbox" id="check">
+    <!-- <div class="login form">
+      <header>Login</header>
+      <form action="{% url 'esign' %}" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="text" placeholder="Enter your email">
+        <input type="password" placeholder="Enter your password">
+        <a href="#">Forgot password?</a>
+        <input type="submit" class="button" value="Login">
+      </form>
+      <div class="signup">
+        <span class="signup">Don't have an account?
+         <label for="check">Signup</label>
+        </span>
+      </div> -->
+    <div class="registration form">
+    <header>Login</header>
+      {% if messages %}
+      <ul>
+        {% for ms in messages %}
+        <li>{{ms}}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      <form method="post">
+        {% csrf_token %}
+        <label for="reg_username">user name:</label>
+        <input type="text" placeholder="Enter your email" name="reg_username">
+        <label for="reg_password1">password:</label>
+        <input type="password" placeholder="Create a password" name="reg_password1">
+        <label for="reg_password2">confirm password:</label>
+        <input type="password" placeholder="Create a password" name="reg_password2">
+        <!-- <button type="submit" class="button" value="Signup">Register</button> -->
+        <input type="submit" class="button" value="Signup">
+      </form>
+      <div class="signup">
+        <span class="signup">Already have an account?
+         <a href="{% url 'login' %}">Login</a>
+        </span>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

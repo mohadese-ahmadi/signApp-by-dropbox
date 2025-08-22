@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>امضای قرارداد</h1>
+<div id="hs-container" style="width:100%; height:800px;"></div>
+
+<script src="https://cdn.hellosign.com/public/js/embedded.js"></script>
+<script>
+  HelloSign.open({
+    url: "{{ sign_url }}",
+    clientId: "11251f150bc4d16514d0eb11327ea451", 
+    container: document.getElementById("hs-container"),
+    skipDomainVerification: true,   // برای لوکال مفید
+    allowCancel: true,
+    testMode: true,
+    redirectUrl: "{% url 'esign-success' agreement.id %}"
+  });
+</script>
+
+<p><a href="{% url 'esign-cancel' agreement.id %}">انصراف</a></p>
+{% endblock %}

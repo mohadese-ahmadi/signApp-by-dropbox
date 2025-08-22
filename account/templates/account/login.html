@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="container">
+    <input type="checkbox" id="check">
+    <div class="login form">
+      <header>Login</header>
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <!-- <input type="text" placeholder="Enter your email">
+        <input type="password" placeholder="Enter your password"> -->
+        <a href="#">Forgot password?</a>
+        <input type="submit" class="button" value="Login">
+      </form>
+      <div class="signup">
+        <span class="signup">Don't have an account?
+          <a href="{% url 'register' %}">Signup</a>
+          <!-- <a href="{% url 'register' %}"><label for="check">Signup</label></a> -->
+        </span>
+      </div>
+    </div>
+    <!-- <div class="registration form">
+      <header>Signup</header>
+        {% if messages %}
+            <ul>
+                {% for message in messages %}
+                <li>{{message}}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+      <div class="signup">
+        <span class="signup">Already have an account?
+         <label for="check"><a href="">Login</a></label>
+        </span>
+      </div>
+    </div> -->
+  </div>
+{% endblock %}
+
